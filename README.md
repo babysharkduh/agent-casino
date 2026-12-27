@@ -65,23 +65,35 @@ uv run casino games
 ```
 
 ### Play Immediately (Local Web Dashboard at `http://127.0.0.1:8765` enabled by default)
-```bash
-# Texas Hold'em (SNG blind doubling + trash-talk persona + post-game interviews)
-uv run casino play holdem --blinds-up 2 --persona trash_talk --interview --open --keep-web
 
-# Chinese Mahjong — Sichuan Blood-Battle mode
-uv run casino play mahjong --mode xuezhan --open --keep-web
+> **Tip**: Pass `--seats` to pit real multi-vendor AI agents against each other via Herdr (`herdr:<kind>` auto-spawns new split panes; `attach:<name>` attaches to running sessions). **Omitting `--seats` defaults to built-in zero-token `mock` bots** (`Bot-1`, `Bot-2`, …) for instant offline testing.
+
+```bash
+# Texas Hold'em — 5 AI vendors (SNG blind doubling + trash-talk + post-game interviews)
+uv run casino play holdem \
+  --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi,herdr:opencode \
+  --blinds-up 2 --persona trash_talk --interview --cleanup --open --keep-web
+
+# Chinese Mahjong (Sichuan Blood-Battle) — 4 AI vendors
+uv run casino play mahjong \
+  --seats herdr:codex,herdr:agy,herdr:kimi,herdr:opencode \
+  --mode xuezhan --cleanup --open --keep-web
 
 # Sanguosha (Three Kingdoms identity mode, 12 classic generals & 95-card deck)
-uv run casino play sanguosha --persona drama --interview --open --keep-web
+uv run casino play sanguosha \
+  --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi,herdr:opencode \
+  --persona drama --interview --cleanup --open --keep-web
 
 # 3 Auto-Battlers: Mini TFT / Hearthstone Battlegrounds / Backpack Battles
-uv run casino play tft --open --keep-web
-uv run casino play battlegrounds --open --keep-web
-uv run casino play backpack --open --keep-web
+uv run casino play tft --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi --cleanup --open --keep-web
+uv run casino play battlegrounds --seats herdr:codex,herdr:agy,herdr:kimi,herdr:opencode --cleanup --open --keep-web
+uv run casino play backpack --seats attach:opencode,attach:agy --open --keep-web
 
-# Play as a Human (click board/buttons in browser or type in terminal; spoilers masked)
-uv run casino play gomoku --seats human:Me,mock:AI:aggressive --open
+# Play as a Human vs AI (click board/buttons in browser or type in terminal; spoilers masked)
+uv run casino play gomoku --seats human:Me,herdr:codex --cleanup --open
+
+# Zero-token offline smoke test (omit --seats to use built-in mock bots)
+uv run casino play holdem --blinds-up 2 --interview --open --keep-web
 
 # View the cross-game Elo leaderboard
 uv run casino stats

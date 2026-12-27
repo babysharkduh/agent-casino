@@ -55,23 +55,35 @@ uv run casino games
 ```
 
 ### 立即开一局（自动开启本地浏览器大屏 `http://127.0.0.1:8765`）
+
+> **说明**：通过 `--seats` 指定多厂商真实 AI 席位（`herdr:<kind>` 自动新开分屏拉起；`attach:<名称>` 附着已运行的会话）。**如果省略 `--seats`，默认会使用内置的零 Token `mock` 策略机器人**（`Bot-1`、`Bot-2`…）自动补齐默认人数，方便离线快速体验。
+
 ```bash
-# 德州扑克（SNG 涨盲 + 嘴炮人设 + 赛后采访）
-uv run casino play holdem --blinds-up 2 --persona trash_talk --interview --open --keep-web
+# 德州扑克 — 5 家 AI 同桌（SNG 涨盲 + 嘴炮人设 + 赛后采访）
+uv run casino play holdem \
+  --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi,herdr:opencode \
+  --blinds-up 2 --persona trash_talk --interview --cleanup --open --keep-web
 
-# 中国麻将 · 四川血战到底
-uv run casino play mahjong --mode xuezhan --open --keep-web
+# 中国麻将 · 四川血战到底 — 4 家 AI 血战
+uv run casino play mahjong \
+  --seats herdr:codex,herdr:agy,herdr:kimi,herdr:opencode \
+  --mode xuezhan --cleanup --open --keep-web
 
-# 三国杀身份局（12 位经典标风武将）
-uv run casino play sanguosha --persona drama --interview --open --keep-web
+# 三国杀身份局（12 位经典标风武将 · 5 人局）
+uv run casino play sanguosha \
+  --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi,herdr:opencode \
+  --persona drama --interview --cleanup --open --keep-web
 
 # 3 款自走棋：迷你金铲铲 / 炉石酒馆战棋 / 背包乱斗
-uv run casino play tft --open --keep-web
-uv run casino play battlegrounds --open --keep-web
-uv run casino play backpack --open --keep-web
+uv run casino play tft --seats herdr:codex,herdr:agy,herdr:grok,herdr:kimi --cleanup --open --keep-web
+uv run casino play battlegrounds --seats herdr:codex,herdr:agy,herdr:kimi,herdr:opencode --cleanup --open --keep-web
+uv run casino play backpack --seats attach:opencode,attach:agy --open --keep-web
 
-# 人类亲自上桌（浏览器点击/棋盘直点 + 终端输入，自动防剧透脱敏）
-uv run casino play gomoku --seats human:我,mock:AI:aggressive --open
+# 人类亲自上桌大战 AI（浏览器点击/棋盘直点 + 终端输入，自动防剧透脱敏）
+uv run casino play gomoku --seats human:我,herdr:codex --cleanup --open
+
+# 零 Token 离线体验（省略 --seats 时自动使用内置 mock 机器人）
+uv run casino play holdem --blinds-up 2 --interview --open --keep-web
 
 # 查看全 23 款游戏跨局 Elo 天梯榜
 uv run casino stats
