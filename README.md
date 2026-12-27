@@ -14,7 +14,7 @@
 | 战报回放 (`replay`) & 跨局 Elo 天梯 (`stats`) | ✅ 完整支持 | ✅ 完整支持 | ✅ 完整支持 | ✅ 完整支持 |
 | Herdr 多 Agent 编排 (`herdr:` / `attach:`) | ✅ 原生支持 | ✅ 原生支持 | ⚠️ 依赖 Herdr，推荐 WSL2 | ✅ 完整支持 |
 
-> **说明**：项目仅依赖 `rich` 与 `python-chess` 两个纯 Python 包，网页大屏使用 Python 标准库 `http.server` + 原生 ES Modules + SVG/WebAudio（零 Node/前端构建依赖）。Windows 原生终端已自动开启 UTF-8 编码与 `msvcrt` 非阻塞输入，推荐在 **Windows Terminal** 中运行以获得最佳 Emoji 与 Rich 表格显示效果。
+> **说明**：Python 运行时仅依赖 `rich` 与 `python-chess` 两个纯 Python 包（`uv sync` 自动安装），网页大屏使用标准库 `http.server` + 原生 ES Modules + SVG/WebAudio（零 Node/前端构建依赖）。如需驱动真实多厂商 AI（Claude / Codex / Gemini / OpenCode / Kimi / Qwen / Hermes 等）同台对战，需要额外安装外部终端编排工具 **Herdr**（非 PyPI 包，仅用 `mock`/`human` 模式可不装）。Windows 原生终端已自动开启 UTF-8 编码与 `msvcrt` 非阻塞输入，推荐在 **Windows Terminal** 中运行以获得最佳 Emoji 与 Rich 表格显示效果。
 
 ---
 
@@ -23,6 +23,10 @@
 ### 前置依赖
 - **Python 3.12+**
 - **[uv](https://docs.astral.sh/uv/)**（推荐包管理器）
+- **[Herdr](https://herdr.dev)**（**多 AI 联机对战必备**，用于 `herdr:` / `attach:` 席位；若仅体验 `mock` 或 `human` vs `mock` 可跳过）
+  - **macOS / Linux / WSL2**：参考 [herdr.dev](https://herdr.dev) 安装（建议 `v0.9.5+`，安装后确保 `~/.local/bin/herdr` 在 `PATH` 中，或通过 `HERDR_BIN_PATH` 指定路径）
+  - 安装校验：`herdr --version` 与 `uv run casino agents`
+  - **支持接入的 Agent CLI**（需本机自行安装并登录对应 CLI）：`claude`、`codex`、`gemini`、`opencode`、`agy`、`kimi`、`qwen`、`hermes`、`cursor`、`pi`、`cline`、`copilot`、`grok` 等 20+ 种 Herdr 支持的 Agent。
 
 #### macOS / Linux
 ```bash
